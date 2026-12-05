@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>六週孵蛋計畫</title>
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#2a2a33;--mute:#6f6f7a;--line:#ddd5c4;--a:#2f7f79;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2124;--card:#262e32;--ink:#eceae4;--mute:#a4a9ab;--line:#3c474c;--a:#5fc0b8}}
+:root[data-theme="dark"]{--bg:#1b2124;--card:#262e32;--ink:#eceae4;--mute:#a4a9ab;--line:#3c474c;--a:#5fc0b8}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:1.5rem;margin:4px 0}h2{font-size:1.1rem;margin:0 0 10px}p{margin:0 0 10px}
+.m{color:var(--mute);font-size:.9rem}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.b{display:block;width:100%;padding:12px;border:0;border-radius:12px;background:var(--a);color:#fff;font-weight:700;margin-top:10px}
+.b:disabled{opacity:.4;cursor:default}
+.q{padding:10px 0;border-top:1px solid var(--line)}
+.sc{display:flex;gap:6px;margin-top:6px}
+.sc button{flex:1;padding:8px 0;border:1.5px solid var(--line);border-radius:8px;background:transparent}
+.sc button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.sl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mute)}
+textarea{width:100%;min-height:90px;font:inherit;color:#2a2a33;background:#fff8fb;border:2.5px dotted #f4a6c0;border-radius:16px;padding:10px}
+.hs{text-align:center}.hs svg{width:190px;height:210px}
+.card{border:2px dashed var(--a);border-radius:14px;padding:14px;margin:10px 0;text-align:center}
+.t{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.t i{display:block;height:100%;background:var(--a)}
+pre{white-space:pre-wrap;font:inherit;margin:0}
+.deck{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.k{width:46px;height:76px;padding:0;border:0;background:none;animation:sh .8s ease both;transition:transform .4s,opacity .4s}
+.k i{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(135deg,#f6a5c0,#ffd479);border:3px solid #fff;box-shadow:0 3px 8px #0003;font-style:normal;color:#fff;font-size:24px}
+.k:hover{transform:translateY(-8px)}.k.dim{opacity:.2;transform:scale(.85)}.k.pick{animation:fl .9s forwards;z-index:2}
+@keyframes sh{0%{transform:translateY(30px) rotate(-8deg);opacity:0}60%{transform:translateY(-6px) rotate(4deg)}100%{transform:none;opacity:1}}
+@keyframes fl{0%{transform:none}40%{transform:translateY(-30px) rotateY(180deg) scale(1.3)}100%{transform:translateY(-30px) rotateY(360deg) scale(1.5);opacity:0}}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.5) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.sp{font-size:22px;letter-spacing:8px}
+.shake{animation:shk .7s}@keyframes shk{0%,100%{transform:none}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.bub{position:relative;background:#fff;color:#2a2a33;border:2.5px solid #f4a6c0;border-radius:18px;padding:10px 14px;margin:0 auto 16px;max-width:92%;text-align:center;animation:pop .4s}
+.bub::after{content:"";position:absolute;bottom:-12px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#f4a6c0;border-bottom:0}
+.nt{position:relative;color:#2a2a33;background:#fff0f5;border:2.5px dotted #f4a6c0;border-radius:18px;padding:14px 16px;margin:16px 0;box-shadow:0 2px 0 #f4a6c055}
+.nt:nth-child(3n+2){background:#fff9e0;border-color:#f2c94c}.nt:nth-child(3n){background:#eefaf3;border-color:#7bcf9b}
+.nt::before{content:"♥ ★ ✿";position:absolute;top:-13px;right:14px;background:#fff;border-radius:10px;padding:0 8px;color:#f27ca5;letter-spacing:4px;font-size:.85rem}
+.nt::after{content:"✦ ♡ ✧";position:absolute;bottom:4px;right:14px;opacity:.45;letter-spacing:4px;font-size:.8rem}
+.nt p{margin:4px 0 8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+html{background:var(--bg)}body{background:transparent}
+h1{display:inline-block;background:rgba(255,255,255,.78);color:#2a2a33;padding:2px 16px;border-radius:16px}
+#wx{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.wx-clear{background:linear-gradient(#6fc3ff,#e8f7ff)}.wx-partly{background:linear-gradient(#8ccaf2,#eef6fb)}.wx-cloud{background:linear-gradient(#aebbc5,#e3e8ec)}
+.wx-fog{background:linear-gradient(#c4cbcf,#eceeef)}.wx-rain{background:linear-gradient(#5f7587,#a9b9c4)}.wx-storm{background:linear-gradient(#3f4858,#7a8794)}
+.wx-snow{background:linear-gradient(#bcd8ee,#f5f9fc)}.wx-night{background:linear-gradient(#162039,#3a4d78)!important}
+.sun{position:absolute;top:calc(30px + env(safe-area-inset-top,0px));right:26px;width:70px;height:70px;border-radius:50%;background:#ffd84a;box-shadow:0 0 40px 18px #ffe58a99;animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 60px 28px #ffe58acc}}
+.mo{position:absolute;top:calc(30px + env(safe-area-inset-top,0px));right:30px;font-size:54px}
+.cl{--cc:#fff;position:absolute;left:0;width:120px;height:40px;background:var(--cc);border-radius:40px;opacity:.92;animation:dr 45s linear infinite}
+.cl::before,.cl::after{content:"";position:absolute;border-radius:50%;background:var(--cc)}
+.cl::before{left:18px;top:-20px;width:50px;height:50px}.cl::after{left:52px;top:-30px;width:60px;height:60px}
+.wx-cloud .cl,.wx-rain .cl,.wx-storm .cl,.wx-fog .cl{--cc:#9fabb5}.wx-night .cl{--cc:#6b7a99}
+@keyframes dr{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+.rd{position:absolute;top:-20px;width:2px;height:16px;background:#d6ebff;opacity:.8;animation:fa 1s linear infinite}
+.sn{position:absolute;top:-20px;color:#fff;animation:fa 8s linear infinite}
+@keyframes fa{to{transform:translateY(112vh)}}
+.st{position:absolute;color:#fff7c2;animation:tw 2s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
+</style></head><body><div id="wx" class="wx-clear"></div><main id="app"><p class="m">載入中…</p></main>
+<script>
+var D=["自主性","環境掌控","個人成長","正向關係","生活目標","自我接受"],
+COL=["#e8744f","#4f8fe8","#5cb85c","#e87aa8","#f0b429","#9b7ad9"],ACC=["🧭","🏠","🌱","💞","⭐","🌸"],
+CH=["獨立小雞","穩穩小雞","探險小雞","暖心小雞","逐夢小雞","自在小雞"],
+// [題目, 構面, 反向]
+IT=[["我不會因為別人的看法而改變自己的判斷。",0],["我常擔心別人怎麼評價我的選擇。",0,1],["即使與多數人不同，我也能堅持自己的想法。",0],
+["我能妥善安排生活中的各種責任。",1],["日常事務常讓我不堪負荷。",1,1],["我善於打造適合自己的生活環境。",1],
+["我持續嘗試新事物來擴展自己。",2],["我覺得自己這些年沒有太大長進。",2,1],["我把挑戰視為學習的機會。",2],
+["我與身邊的人有互相信任的關係。",3],["我覺得和他人之間很疏離。",3,1],["我願意關心並傾聽別人。",3],
+["我清楚知道自己生活的方向。",4],["我常覺得每天只是在重複過日子。",4,1],["我的生活有讓我投入的意義。",4],
+["整體而言，我對自己感到滿意。",5],["我對自己過去的樣子感到後悔。",5,1],["我能接受自己的優點與缺點。",5]],
+// 卡牌內容稍後編輯
+CARDS=[1,2,3,4,5,6,7,8,9,10].map(function(n){return{t:"卡牌 "+n,d:"（卡牌內容待編輯）"}}),
+DAY=864e5,P,ref,user,sample,owner=false,app=document.getElementById("app");
+D=["獨立自主","環境掌控","個人成長","正向人際關係","生活目標","自我接納"];
+COL=["#9b7ad9","#5cb85c","#f7f7f2","#f0b429","#f06fa4","#4f8fe8"];
+CH=["紫色烏鴉","綠色孔雀","白色天鵝","金黃白鴿","粉紅紅鶴","藍色海鷗"];
+END=["外界雜音紛擾，但您依然可以遵照心中標準而行動。偶爾可能會有外在誘因的出現，但你內心的羅盤比任何人的評價都更清楚方向。為自己的選擇負責並不容易，卻能帶來最踏實的自由。請相信自己的判斷，勇敢走出一條真正符合你價值觀的道路。", "面對生活的瑣事與變動，你其實比想像中更有韌性。即使無法一次解決所有難題，但只要把眼前的每件小事安頓好，轉眼間，你就已經前進一大步了~這就是為自己創造秩序的開始。一步步調整節奏，你正在把生活打造成適合自己的樣子。", "成長從來不是一條直線，偶爾的停頓與迷惘也是在為下一次跨越蓄力。只要你還願意對世界保持開放、在經驗裡看見新的可能，您就能一直往前走。每一次微小的突破，都是你送給未來的自己，最棒的禮物！", "真正的連結不在於認識多少人，而在於擁有能安心做自己的空間。願意敞開心扉去傾聽與分享，本身就是十分強大的心理資源，代表你有寬大的心胸去接納他人。你所付出的每一份真誠與關懷，都會在時間裡悄悄成為您最溫暖的依靠。", "您比較有明確的目標或方向，或許其中意義可能不是宏大的理想，不過將每個小目標都達成，一轉身，您就更能看清自己的里程碑。目標往往就藏在那些讓你願意全心投入的日常片刻裡，等著您發現呢!。只要心裡還保有一點好奇與期待，每一步的前進都在為生命累積能量。繼續走在熱愛的路上，你正在寫下屬於自己的故事。", "你不需要變的十全十美才值得被喜歡。那些走過的彎路與不確定，都是造就現在這個真實的你。試著像對待摯友一樣溫柔地看待自己，接納所有面向，你本來就足夠好了。"];
+// Ryff 18題（每構面3題；反向題第3個值為1）。中文為工作譯文
+IT=[["我容易受到意見強烈的人影響。",0,1],["即使與大多數人的看法不同，我仍對自己的意見有信心。",0],["我會在意別人怎麼看我。",0,1],
+["整體而言，我覺得自己掌握著所處的生活情境。",1],["日常生活的種種要求常讓我心情低落。",1,1],["我很擅長處理日常生活中的各項責任。",1],
+["我認為擁有能挑戰自我與世界觀的新經驗很重要。",2],["很久以前我就不再嘗試在生活中做出重大的改善或改變。",2,1],["對我來說，生活是一個持續學習、改變與成長的過程。",2],
+["維持親密關係對我來說既困難又令人挫折。",3,1],["別人會形容我是個願意付出、樂於與人分享時間的人。",3],["我很少經驗到與他人之間溫暖而互相信任的關係。",3,1],
+["我過著得過且過的生活，並不真的思考未來。",4,1],["我對人生有方向感與目標感。",4],["我有時覺得自己該做的事都已經做完了。",4,1],
+["回顧自己的人生故事，我對事情的發展感到滿意。",5],["整體而言，我對自己有信心且感覺正向。",5],["我對自己的態度，可能不如大多數人對自己那樣正向。",5,1]];
+CARDS=[{t:"寫感恩信",d:"想一位你想感謝的人，寫下一封感恩信（可以不寄出）：他做了什麼？你有什麼感受？"},{t:"冥想 5 分鐘",d:"找個安靜的地方坐下，專注在呼吸上 5 分鐘。結束後記下你的感受。"},{t:"寫下三件好笑的事",d:"寫下三件今天或最近讓你覺得好笑、會心一笑的事。"},{t:"觀察自然景觀",d:"寫下今天你觀察到的自然景觀，例如天空、雲、樹木、花草或小動物。"},{t:"伸展 5 分鐘",d:"花 5 分鐘伸展身體，留意每個部位的感覺。結束後記下你的身心狀態。"},{t:"三件順利的事",d:"寫下三件今天發生的順利的事，並想想它們為什麼會順利。"}];
+function consent(){var v=e("div"),c=e("div","<h2>研究參與者說明暨同意書</h2><p class='m'>版本：V1.0｜【版本日期】　IRB 案號：【待填】</p><p><b>研究名稱：</b>【研究計畫名稱】<br><b>計畫主持人：</b>【姓名／職稱】<br><b>研究機構：</b>【機構名稱】</p><p>您被邀請參與本研究。請詳細閱讀以下內容，有任何疑問可先詢問研究團隊，再決定是否參加。</p><p><b>一、研究目的</b><br>了解為期六週的正向心理活動，對心理幸福感的影響。</p><p><b>二、研究程序</b><br>登入後先填寫心理幸福感量表（18 題，約 5 分鐘）；接著六週內每週抽 3 次活動卡牌、完成活動並寫下心得（共 18 次，每次約 5–15 分鐘）；最後再填寫一次量表。研究結束後，系統會產生個人分析報告。</p><p><b>三、可能的風險與不適</b><br>活動為日常的輕度練習（如寫作、冥想、伸展），風險極低。若在過程中感到不適，可隨時暫停。若您目前有情緒困擾，請諮詢專業人員。本活動不是醫療或診斷。</p><p><b>四、預期效益</b><br>您將獲得個人化的成長分析報告；研究結果有助於未來相關活動的設計。</p><p><b>五、隱私與保密</b><br>您的作答、心得與進度會被儲存，僅供研究團隊分析使用。發表時只呈現去識別化的整體結果，不會揭露可辨識您身分的資訊。資料保存期限：【待填】。</p><p><b>六、自願參與與退出</b><br>參加完全出於自願，不參加不會有任何不利影響。您可以隨時退出，無需理由；若要求刪除資料，請聯絡研究團隊。</p><p><b>七、聯絡方式</b><br>研究問題：【主持人電話／Email】<br>受試者權益：【IRB 單位名稱／電話】</p>","c");v.appendChild(c);
+var k1=e("label","<input type='checkbox'> 我已閱讀並了解以上說明，自願參加本研究。"),k2=e("label","<input type='checkbox'> 我已年滿 18 歲。"),b=e("button","同意並開始","b"),bx=e("div",null,"c");b.disabled=true;
+var ch=function(){b.disabled=!(k1.firstChild.checked&&k2.firstChild.checked)};k1.firstChild.onchange=k2.firstChild.onchange=ch;k1.style.display=k2.style.display="block";bx.appendChild(k1);bx.appendChild(k2);v.appendChild(bx);
+b.onclick=function(){b.disabled=true;P.consent={ts:Date.now(),ver:"V1.0"};save().then(render)};v.appendChild(b);return v}
+var CFG={endpoint:""}; // 要收集資料時，填入 Google Apps Script 網頁應用程式網址
+var DB=null,TEST=false;
+function localReport(b,dl,a,z){var o=D.map(function(d,i){return d+"：前測 "+a[i]+" → 後測 "+z[i]+"（"+(dl[i]>0?"+":"")+dl[i]+"）"}).join("\n");
+return "六週下來，你在「"+D[b]+"」這個構面的變化最為明顯（"+(dl[b]>0?"+":"")+dl[b]+" 分）。\n\n這代表你在這段期間的練習與日常中，這個面向最常被你留意與經營。回頭看看自己的18則心得，哪些時刻讓你有這樣的感受？把它們再讀一遍，會是很好的自我肯定。\n\n各構面變化：\n"+o+"\n\n接下來，你可以挑一張最有感覺的卡牌，繼續當作日常的小習慣。"}
+function init2(){setWx(0,1,null);loadWx();DB=null;user=null;sample=null;owner=false;login()}
+function login(){app.innerHTML="";app.appendChild(e("h1","六週孵蛋計畫"));var cloud=DB&&user,c=e("div","<h2>登入</h2><p class='m'>輸入 Email 即可開始，之後用同一個 Email 就能接續你的進度。"+(cloud?"":"目前進度會保存在這個瀏覽器，請用同一台裝置接續。")+"</p><input id='em' type='email' placeholder='you@example.com' autocomplete='email' style='width:100%;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px'>","c"),b=e("button","開始遊戲","b"),t=e("button","＋測試者（快速體驗後測與結局）","b");t.style.cssText="background:transparent;color:var(--a);border:1.5px solid var(--a)";
+b.onclick=function(){var m=document.getElementById("em").value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){alert("請輸入有效的 Email。");return}b.disabled=true;load(m)};
+t.onclick=function(){TEST=true;var n=[],d=[],i;for(i=1;i<=18;i++){n.push(1+Math.floor(Math.random()*7));d.push({n:i,week:Math.ceil(i/3),card:i%6,note:"（測試心得）第"+i+"次練習後感到平靜，也更能留意身邊的小事。",ts:Date.now()})}P={email:"test@demo",start:Date.now()-43*DAY,pre:n,draws:d,post:null,result:null};render()};
+var t2=e("button","＋測試者（從頭體驗抽卡與孵蛋）","b");t2.style.cssText=t.style.cssText;t2.onclick=function(){TEST=true;var n=[],i;for(i=0;i<18;i++)n.push(1+Math.floor(Math.random()*7));P={email:"test@demo",start:new Date().setHours(0,0,0,0),pre:n,draws:[],post:null,result:null};render()};c.appendChild(b);app.appendChild(c);app.appendChild(t2);app.appendChild(t)}
+function load(m){var local=function(){ref=null;var p=null;try{p=JSON.parse(localStorage.getItem("pwb:"+m))}catch(x){}done(p)},done=function(p){P=p||{start:0,pre:null,post:null,draws:[],result:null,created:Date.now()};P.draws=P.draws||[];P.email=P.email||m;render()};
+if(DB&&user){user.id().then(function(id){ref=DB.doc("players/"+id);return ref.get()}).then(function(s){done(s.exists?s.data():null)}).catch(local)}else local()}
+function e(t,h,c){var x=document.createElement(t);if(h!=null)x.innerHTML=h;if(c)x.className=c;return x}
+function week(){return Math.min(6,Math.floor((Date.now()-P.start)/(7*DAY))+1)}
+var TK;
+function fmt(t){return new Date(t).toLocaleString("zh-TW",{hour12:false})}
+function sg(x){return(x>0?"+":"")+x}
+function blob(n,t){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+function dlf(n,t){if(window.claude&&claude.use){claude.use("downloads").then(function(d){d?d.save({filename:n,data:t}):blob(n,t)}).catch(function(){blob(n,t)})}else blob(n,t)}
+function dataBlock(r){var L=["【PWB 六大構面前後測】（每構面3題，分數3–21，越高越好）","構面｜前測｜後測｜變化"];
+D.forEach(function(d,i){L.push(d+"｜"+r.pre[i]+"｜"+r.post[i]+"｜"+sg(r.delta[i]))});
+L.push("","【逐題作答】（1=非常不同意，7=非常同意；★為反向題，計分時以 8 減原始分數）","題號｜構面｜題目｜前測｜後測");
+IT.forEach(function(t,i){L.push((i+1)+"｜"+D[t[1]]+"｜"+t[0]+(t[2]?"★":"")+"｜"+P.pre[i]+"｜"+P.post[i])});
+L.push("","【"+P.draws.length+" 次抽卡心得】");P.draws.forEach(function(d){L.push("第"+d.n+"次｜第"+d.week+"週｜"+fmt(d.ts)+(d.wx&&WN[d.wx]?"｜天氣："+WN[d.wx][1]:"")+"｜"+CARDS[d.card].t+"："+d.note)});return L.join("\n")}
+function objAn(r){var o=[],idx=[0,1,2,3,4,5].sort(function(a,b){return r.delta[b]-r.delta[a]}),lv=function(x){var a=Math.abs(x);return a==0?"無明顯變化":a<=2?"小幅":a<=4?"中等幅度":"明顯"},tot=r.delta.reduce(function(a,b){return a+b},0),
+KW=[["決定","選擇","自己的想法","堅持"],["規劃","安排","整理","完成","掌握","順利"],["學習","學到","成長","新的","進步","挑戰","嘗試"],["家人","朋友","謝謝","感謝","關心","陪"],["目標","意義","方向","夢想","未來","期待"],["接受","滿意","喜歡","放鬆","平靜","肯定"]],txt=P.draws.map(function(d){return d.note}).join(" ");
+o.push("總分變化："+sg(tot)+"（總分範圍 18–126）");
+idx.forEach(function(i){var k=KW[i].reduce(function(a,w){return a+txt.split(w).length-1},0);o.push(D[i]+"："+sg(r.delta[i])+"（"+lv(r.delta[i])+(r.delta[i]>0?"上升":r.delta[i]<0?"下降":"")+"）；心得中相關字詞出現 "+k+" 次")});
+o.push("","說明：①此為自我報告資料，每構面僅 3 題，單一構面 1–2 分的變化可能落在量表誤差內。②沒有對照組，無法判斷變化是否由本活動造成。③關鍵字比對僅為簡易參考，不代表心得的完整意涵。④本報告不是心理診斷；若近期情緒困擾明顯，請尋求專業協助。");return o.join("\n")}
+function fullReport(){var r=P.result;return ["六週孵蛋計畫｜個人成長報告","產出時間："+fmt(Date.now()),"結局："+CH[r.top]+"（變化最突出的構面：「"+D[r.top]+"」）","",END[r.top],"","【六週活動回顧與回饋】",FBT(),"",dataBlock(r),"","【分析摘要】",r.report,"","【客觀變化解讀】",objAn(r)].join("\n")}
+function aiPrompt(){var r=P.result;return ["你是一位熟悉 Ryff 心理幸福感（Psychological Well-Being, PWB）理論的研究分析助理。請根據我提供的資料，客觀分析我六週前後的變化。","","【PWB 六大構面】","1. 自主性（獨立自主）：能依自己的標準行動，不過度受他人看法左右","2. 環境掌控：有效管理日常生活與周遭環境","3. 個人成長：持續發展潛能、願意嘗試與學習","4. 正向人際關係：擁有溫暖、信任、互惠的關係","5. 生活目標：感到人生有方向與意義","6. 自我接納：對自己（包含優缺點與過去）持正向態度","","【活動說明】六週內共進行 18 次正向心理小練習（寫感恩信、冥想 5 分鐘、寫三件好笑的事、觀察自然景觀、伸展 5 分鐘、寫三件順利的事），每次寫下心得。前後各填一次 18 題 PWB 量表（7 點量表，反向題已換算後計分）。以下資料已去除 Email。","",dataBlock(r),"","【請你輸出】請用繁體中文，約 800–1200 字，依序回答：","1. 六構面前後變化的客觀比較（表格），指出變化最突出、無變化或下降的構面，並說明量表限制（每構面僅 3 題、自評、無對照組）。","2. 結合 18 次心得，找出支持或不支持量表變化的具體線索，引用心得原文短句並標明第幾次。","3. 心得內容在前期與後期的主題或語氣有什麼變化。","4. 與 PWB 理論連結：哪些練習類型可能與哪些構面較相關（僅為推測，請標明不是因果）。","5. 三個具體、可執行的後續建議。","原則：語氣溫暖但客觀，不誤誤大，不做醫療或心理診斷；資料不足之處請直接說明。"].join("\n")}
+function clockBack(){var m=0;P.draws.forEach(function(d){m=Math.max(m,d.ts)});return Date.now()<m}
+function rm(w,lf,raw){var dl=7-Math.floor((Date.now()-P.start)/DAY)%7,td=today(),s,miss=Math.max(0,3*(w-1)-P.draws.filter(function(d){return d.week<w}).length),o="color:#d9822b;font-weight:600;margin:8px 0 0";
+if(clockBack())return "<p style='"+o+"'>⚠️ 偵測到手機時間早於上一次的抽卡紀錄，請把日期時間改回自動設定。</p>";
+if(raw>6)s="🔔 六週已結束，還有 "+lf+" 張尚未完成，每天抽一張就能補齊喔！";
+else if(lf==0)s="🎉 本週的抽卡已完成，太棒了！";
+else if(td)s=dl<=1?"今天是本週最後一天，未抽完的張數可以在最後補上。":lf>dl-1?"🔔 本週只剩 "+(dl-1)+" 天，還要抽 "+lf+" 張，接下來每天都要抽喔！":"✅ 今天已抽過了，明天再來！";
+else s=lf>=dl?"🔔 本週只剩 "+dl+" 天（含今天），還要抽 "+lf+" 張，今天記得抽喔！":"🌱 今天還沒抽喔～";
+return "<p style='"+o+"'>"+s+"</p>"+(miss>0&&raw<=6?"<p class='m' style='margin:4px 0 0'>📌 先前少抽了 "+miss+" 張，不用擔心，抽滿 18 張之前都可以在最後補上。</p>":"")}
+function ics(){var d=new Date(),p=function(x){return(x<10?"0":"")+x},ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//pwb//TW","BEGIN:VEVENT","UID:pwb-"+Date.now(),"DTSTAMP:"+ds+"T000000Z","DTSTART:"+ds+"T200000","DURATION:PT10M","RRULE:FREQ=DAILY;COUNT=60","SUMMARY:抽一張卡牌，陪蛋蛋成長","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:今天抽一張卡牌了嗎？","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar;charset=utf-8"}));a.download="孵蛋提醒.ics";document.body.appendChild(a);a.click();a.remove()}
+function left(){var w=week(),raw=Math.floor((Date.now()-P.start)/(7*DAY))+1,n=P.draws.length,l=raw>6?18-n:3-P.draws.filter(function(d){return d.week===w}).length;return Math.max(0,Math.min(l,18-n))}
+function today(){var t=new Date().toDateString();return P.draws.some(function(d){return new Date(d.ts).toDateString()===t})}
+function avail(){return(today()||clockBack())?0:left()}
+function clk(){var d=new Date(),z="";try{z="（"+Intl.DateTimeFormat().resolvedOptions().timeZone+"）";return new Intl.DateTimeFormat("zh-TW",{dateStyle:"full",timeStyle:"medium"}).format(d)+z}catch(x){return d.toLocaleString()+z}}
+function save(){if(TEST)return Promise.resolve();try{localStorage.setItem("pwb:"+P.email,JSON.stringify(P))}catch(x){}if(CFG.endpoint){try{fetch(CFG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(P)})}catch(x){}}return Promise.resolve()}
+function score(a){var s=[0,0,0,0,0,0],i;for(i=0;i<18;i++)s[IT[i][1]]+=IT[i][2]?8-a[i]:a[i];return s}
+var CI=["💌","🧘","😄","🌿","🤸","🍀"],
+ENC=["第一道裂痕出現了，好棒的開始！","你的用心，蛋蛋都感覺到了～","又完成一張，你真的很有毅力！","蛋殼微微發出了聲音呢！","你願意為自己停下來，這很不容易！","兩週過去了，你一直都在，真好！","小小的練習，正在累積成大大的改變。","蛋蛋說：謝謝你陪著我！","今天的你，比昨天更靠近自己一點點。","裂痕越來越多，驚喜快要出現啦！","你很棒，也記得稱讚自己喔！","蛋蛋裡面好像在動了～","堅持到這裡，你已經超過一半了，太厲害！","每一次書寫，都是在擁抱自己。","蛋殼快撐不住啦，快要見面了！","我聽見殼裡有心跳聲了！","只差最後一點點，你一直做得很好！","破殼的時刻到了！謝謝你的陪伴，我們一起迎接新生命吧！"],CR=[];
+for(var ci=0;ci<18;ci++)CR.push("M"+(30+ci*5.8).toFixed(1)+" "+(104+(ci%2?10:-10)+Math.sin(ci)*6).toFixed(1)+"l6 "+(ci%2?-18:18));
+var WXK="clear",WXL="",WN={clear:["☀️","晴朗"],partly:["⛅","多雲時晴"],cloud:["☁️","陰天"],fog:["🌫️","有霧"],rain:["🌧️","下雨"],snow:["❄️","下雪"],storm:["⛈️","雷雨"]};
+function wxKind(c){return c==0?"clear":c<=2?"partly":c==3?"cloud":c<=48?"fog":(c<=67||(c>=80&&c<=82))?"rain":(c<=77||c==85||c==86)?"snow":"storm"}
+function setWx(c,day,t){var k=wxKind(c),h="",i,n=!day,R=Math.random;
+if(k=="clear"||k=="partly")h+=n?'<div class="mo">🌙</div>':'<div class="sun"></div>';
+if(k!="clear")for(i=0;i<3;i++)h+='<div class="cl" style="top:'+(70+i*90)+'px;animation-delay:-'+(i*15)+'s"></div>';
+if(k=="rain"||k=="storm")for(i=0;i<(k=="rain"?40:70);i++)h+='<i class="rd" style="left:'+R()*100+'%;animation-delay:-'+R()+'s;animation-duration:'+(.6+R()*.5)+'s"></i>';
+if(k=="snow")for(i=0;i<30;i++)h+='<span class="sn" style="left:'+R()*100+'%;font-size:'+(10+R()*12)+'px;animation-delay:-'+R()*8+'s;animation-duration:'+(6+R()*6)+'s">❄</span>';
+if(n&&(k=="clear"||k=="partly"))for(i=0;i<25;i++)h+='<span class="st" style="left:'+R()*100+'%;top:'+R()*60+'%;font-size:'+(8+R()*8)+'px;animation-delay:-'+R()*2+'s">✦</span>';
+var w=document.getElementById("wx");w.className="wx-"+k+(n?" wx-night":"");w.innerHTML=h;WXK=k;WXL=WN[k][0]+" "+WN[k][1]+(t!=null?" "+Math.round(t)+"°C":"")+(n?"（夜晚）":"");var x=document.getElementById("wxl");if(x)x.textContent=WXL}
+function loadWx(){var f=function(a,o){fetch("https://api.open-meteo.com/v1/forecast?latitude="+a+"&longitude="+o+"&current=temperature_2m,weather_code,is_day&timezone=auto").then(function(r){return r.json()}).then(function(j){var c=j.current;setWx(c.weather_code,c.is_day,c.temperature_2m)}).catch(function(){})};
+try{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){f(p.coords.latitude,p.coords.longitude)},function(){f(25.03,121.56)},{timeout:6000,maximumAge:36e5});else f(25.03,121.56)}catch(x){f(25.03,121.56)}}
+function egg(n){var h="",i,face,sh="";for(i=0;i<n;i++)h+='<path d="'+CR[i]+'" fill="none" stroke="#8a7650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+var ey=function(x,r){return '<circle cx="'+x+'" cy="128" r="'+r+'" fill="#2a2a33"/><circle cx="'+(x+2)+'" cy="126" r="1.8" fill="#fff"/>'};
+face=n<6?'<path d="M60 128q6 6 12 0M88 128q6 6 12 0" stroke="#7a6a4f" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M75 140q5 4 10 0" stroke="#7a6a4f" fill="none" stroke-width="2.5" stroke-linecap="round"/><text x="108" y="62" font-size="15" fill="#8aa0b8">Zz</text>':
+n<12?ey(66,4.5)+ey(94,4.5)+'<path d="M75 140q5 4 10 0" stroke="#7a6a4f" fill="none" stroke-width="2.5" stroke-linecap="round"/>':
+ey(66,5.5)+ey(94,5.5)+(n>=15?'<path d="M75 137l5 8 5-8z" fill="#f5923e"/>':'<path d="M72 138q8 9 16 0z" fill="#e8744f"/>')+'<text x="22" y="70" font-size="14">✨</text><text x="124" y="112" font-size="14">✨</text>';
+if(n>=6)sh+='<path d="M24 166l8-9 7 9z" fill="#fdf0d8" stroke="#e2cfa6" stroke-width="2"/>';if(n>=12)sh+='<path d="M126 166l8-8 6 8z" fill="#fdf0d8" stroke="#e2cfa6" stroke-width="2"/>';if(n>=18)sh+='<path d="M106 174l7-8 6 8z" fill="#fdf0d8" stroke="#e2cfa6" stroke-width="2"/>';
+return '<svg viewBox="0 0 160 190" role="img" aria-label="蛋，已出現 '+n+' 道裂痕"><ellipse cx="80" cy="170" rx="54" ry="12" fill="#c9a36a"/><path d="M32 168q48 12 96 0M42 175q38 8 76 0" stroke="#a9834a" fill="none" stroke-width="2.5"/><path d="M80 14c38 0 58 52 58 92 0 38-26 62-58 62s-58-24-58-62c0-40 20-92 58-92z" fill="#fdf0d8" stroke="#e2cfa6" stroke-width="3"/><ellipse cx="56" cy="52" rx="6" ry="12" fill="#fff" opacity=".7" transform="rotate(-25 56 52)"/><text x="98" y="64" font-size="13" fill="#f8b4c8">♥</text><text x="60" y="84" font-size="11" fill="#f6d27a">★</text>'+h+'<ellipse cx="52" cy="138" rx="7" ry="4.5" fill="#ff8fa8" opacity=".5"/><ellipse cx="108" cy="138" rx="7" ry="4.5" fill="#ff8fa8" opacity=".5"/>'+face+sh+'</svg>'}
+function chick(d){var ey=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="#2a2a33"/><circle cx="'+(x+2)+'" cy="'+(y-2)+'" r="2" fill="#fff"/>'},
+bl=function(x,y){return '<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="4.5" fill="#ff8fa8" opacity=".55"/>'},
+ft=function(c){return '<path d="M62 158v12M98 158v12M52 172h20M88 172h20" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>'},
+sp='<text x="16" y="44" font-size="14" fill="#f0b429">✦</text><text x="134" y="66" font-size="12" fill="#f4a6c0">✧</text><text x="20" y="150" font-size="12" fill="#8fc3e8">✦</text>',tl="";
+[-50,-33,-17,0,17,33,50].forEach(function(a,i){tl+='<g transform="rotate('+a+' 80 120)"><ellipse cx="80" cy="52" rx="10" ry="40" fill="'+(i%2?"#2f9e6a":"#1f8a70")+'"/><ellipse cx="80" cy="22" rx="7" ry="9" fill="#1f6fb5"/><circle cx="80" cy="22" r="3.5" fill="#f0b429"/></g>'});
+var B=[
+ft("#f5923e")+'<ellipse cx="80" cy="112" rx="50" ry="52" fill="#4a3478"/><ellipse cx="80" cy="130" rx="30" ry="28" fill="#6a4fb0"/><ellipse cx="32" cy="118" rx="12" ry="26" fill="#3b2a5a" transform="rotate(14 32 118)"/><ellipse cx="128" cy="118" rx="12" ry="26" fill="#3b2a5a" transform="rotate(-14 128 118)"/>'+ey(64,98)+ey(96,98)+bl(52,110)+bl(108,110)+'<path d="M72 106l8 14 8-14z" fill="#f5b72e"/><path d="M44 140q36 16 72 0v12q-36 16-72 0z" fill="#e8744f"/><path d="M100 150l10 20 8-6-6-16z" fill="#e8744f"/><ellipse cx="80" cy="68" rx="34" ry="8" fill="#2b1f44"/><path d="M58 68l22-52 22 52z" fill="#2b1f44"/><path d="M61 58h38v8H61z" fill="#f0b429"/><text x="80" y="46" font-size="14" text-anchor="middle">⭐</text>',
+tl+ft("#f5923e")+'<ellipse cx="80" cy="124" rx="40" ry="42" fill="#1f9a78"/><ellipse cx="80" cy="138" rx="24" ry="24" fill="#6fdcb4"/><circle cx="80" cy="84" r="27" fill="#1f9a78"/>'+ey(70,82)+ey(90,82)+bl(60,92)+bl(100,92)+'<path d="M75 90l5 8 5-8z" fill="#f5b72e"/><path d="M80 112l-15-9v18zM80 112l15-9v18z" fill="#e8744f"/><circle cx="80" cy="112" r="4" fill="#c4523a"/><path d="M64 62l6-12 7 8 3-10 3 10 7-8 6 12z" fill="#f0b429" stroke="#e09a1a" stroke-width="1.5"/>',
+'<path d="M20 168q20 8 40 0t40 0 40 0" stroke="#8fc3e8" fill="none" stroke-width="3"/><path d="M32 134l-14-8 8 16z" fill="#fff" stroke="#cfd8dc" stroke-width="2"/><ellipse cx="80" cy="134" rx="48" ry="30" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><path d="M44 130c8-18 40-20 52-4-8 16-36 22-52 4z" fill="#eef3f6" stroke="#cfd8dc" stroke-width="2"/><path d="M84 116C98 98 70 90 80 66" fill="none" stroke="#cfd8dc" stroke-width="20" stroke-linecap="round"/><path d="M84 116C98 98 70 90 80 66" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><circle cx="80" cy="56" r="19" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>'+ey(72,54)+ey(88,54)+bl(64,62)+bl(96,62)+'<path d="M73 62q7 9 14 0z" fill="#f5923e"/><path d="M62 42l5-15 6 9 7-12 7 12 6-9 5 15z" fill="#f0b429" stroke="#e09a1a" stroke-width="2"/><g fill="#ffe3ec" stroke="#f4a6c0"><circle cx="64" cy="114" r="3.5"/><circle cx="72" cy="119" r="3.5"/><circle cx="82" cy="121" r="3.5"/><circle cx="92" cy="119" r="3.5"/><circle cx="100" cy="114" r="3.5"/></g>',
+'<ellipse cx="80" cy="60" rx="22" ry="6" fill="none" stroke="#f0b429" stroke-width="4"/>'+ft("#f5923e")+'<path d="M36 114c-18-4-26-22-18-36 14 4 24 16 26 32z" fill="#ffe08a" stroke="#f0b429" stroke-width="2.5"/><path d="M124 114c18-4 26-22 18-36-14 4-24 16-26 32z" fill="#ffe08a" stroke="#f0b429" stroke-width="2.5"/><ellipse cx="80" cy="116" rx="46" ry="46" fill="#fff3c4" stroke="#f0b429" stroke-width="3"/>'+ey(66,100)+ey(94,100)+bl(54,112)+bl(106,112)+'<path d="M74 108l6 9 6-9z" fill="#f5923e"/><path d="M84 76c10-14 24-10 24-10-2 12-12 16-24 10z" fill="#5cb85c"/><path d="M44 132q36 22 72 0v26q-36 16-72 0z" fill="#ff9db8"/><text x="80" y="156" font-size="18" text-anchor="middle" fill="#fff">♥</text>',
+'<path d="M70 128V170M90 128V170" stroke="#e86a95" stroke-width="4" stroke-linecap="round"/><path d="M62 172h14M84 172h14" stroke="#e86a95" stroke-width="4" stroke-linecap="round"/><ellipse cx="42" cy="102" rx="10" ry="20" fill="#e86a95" transform="rotate(12 42 102)"/><ellipse cx="118" cy="102" rx="10" ry="20" fill="#e86a95" transform="rotate(-12 118 102)"/><ellipse cx="80" cy="102" rx="40" ry="30" fill="#f78fb3"/><path d="M46 124q8 12 17 4t17 4 17-4 17-4l8 14q-42 14-84 0z" fill="#ffd1e0" stroke="#f4a6c0" stroke-width="2"/><path d="M80 76C100 66 62 58 80 50" fill="none" stroke="#f78fb3" stroke-width="13" stroke-linecap="round"/><circle cx="80" cy="40" r="17" fill="#f78fb3"/>'+ey(73,38)+ey(87,38)+bl(65,47)+bl(95,47)+'<path d="M72 46q8 14 16 0-8 4-16 0z" fill="#f2b9c9" stroke="#e86a95" stroke-width="1.5"/><g stroke="#fff" stroke-width="1.5"><circle cx="64" cy="26" r="5" fill="#ffd84a"/><circle cx="72" cy="20" r="5" fill="#fff"/><circle cx="82" cy="18" r="5" fill="#ffd84a"/><circle cx="92" cy="21" r="5" fill="#fff"/><circle cx="98" cy="28" r="5" fill="#ffd84a"/></g>',
+'<path d="M20 170q20 8 40 0t40 0 40 0" stroke="#8fc3e8" fill="none" stroke-width="3"/>'+ft("#f5923e")+'<path d="M32 108c-10 16-6 36 8 44 6-14 6-30-8-44z" fill="#5b9be8"/><path d="M128 108c10 16 6 36-8 44-6-14-6-30 8-44z" fill="#5b9be8"/><ellipse cx="80" cy="116" rx="48" ry="46" fill="#fff" stroke="#cfd8dc" stroke-width="3"/>'+ey(66,102)+ey(94,102)+bl(54,114)+bl(106,114)+'<path d="M72 110l8 12 8-12z" fill="#f5b72e"/><circle cx="80" cy="113" r="2" fill="#e04a3a"/><path d="M52 130q28 28 56 0v10q-28 30-56 0z" fill="#2c5fa8"/><path d="M80 146l-9 14h18z" fill="#e04a3a"/><path d="M54 76q26-34 52 0z" fill="#fff" stroke="#cfd8dc" stroke-width="2"/><rect x="52" y="74" width="56" height="8" rx="4" fill="#2c5fa8"/><text x="80" y="70" font-size="12" text-anchor="middle">⚓</text>'];
+return '<svg viewBox="0 0 160 190" role="img" aria-label="'+CH[d]+'"><ellipse cx="80" cy="177" rx="46" ry="6" fill="var(--line)"/>'+B[d]+sp+'</svg>'}
+var FB=[["寫感恩信／細數恩典", "從字裡行間中，就能感受到你具有善於觀察「美」的眼睛與溫暖的內心，或許多做幾次，您就會發現您也值得被溫柔對待。"], ["正念與呼吸覺察", "希望呼吸覺察法與正念活動，可以在未來幫助您，在感到壓力或身心疲累時，能夠想起此活動，幫助你緩解不適的生理反應。"], ["三件好笑的事", "幽默感的培養，對身心也有極大幫助，希望能增加您對生活周遭美好的覺察與循環。"], ["覺察自然", "是不是才發現，其實「美」離我們很近，世界還藏著各式各樣的「美」，就等你來發現"], ["微運動與伸展", "透過全神貫注的伸展四肢，是否覺得身體更放鬆，沒那麼僵硬呢？在工作之餘，記得要注意休息、伸展"], ["三件好事", "透過多次的覺察與訓練正向思考，希望能增加您對生活周遭美好的覺察與循環。"]];
+function FBT(){return FB.map(function(f,i){return "．"+f[0]+"（完成 "+P.draws.filter(function(d){return d.card==i}).length+" 次）：\n"+f[1]}).join("\n\n")}
+function quiz(kind){var a=[],v=e("div");
+v.appendChild(e("div","<h2>"+(kind=="pre"?"前測":"後測")+"：心理幸福感量表（18題）</h2><p class='m'>請依照你「最近一個月」的真實感受作答。1＝非常不同意，7＝非常同意。</p>","c"));
+var sub=e("button","送出","b");sub.disabled=true;var box=e("div",null,"c");
+IT.forEach(function(it,i){var q=e("div",null,"q");q.appendChild(e("div",(i+1)+". "+it[0]));var r=e("div",null,"sc");
+for(var k=1;k<=7;k++)(function(k){var b=e("button",k);b.onclick=function(){a[i]=k;[].forEach.call(r.children,function(x){x.className=""});b.className="on";var n=0;for(var j=0;j<18;j++)if(a[j])n++;sub.disabled=n<18;sub.textContent=n<18?"還有 "+(18-n)+" 題未答":"送出"};r.appendChild(b)})(k);
+q.appendChild(r);q.appendChild(e("div","<span>非常不同意</span><span>非常同意</span>","sl"));box.appendChild(q)});
+v.appendChild(box);sub.onclick=function(){sub.disabled=true;P[kind]=a;P[kind+"Ts"]=Date.now();if(kind=="pre"){var z0=new Date();z0.setHours(0,0,0,0);P.start=z0.getTime()}save().then(render)};v.appendChild(sub);if(TEST){var f=e("button","［測試］隨機填答","b");f.onclick=function(){[].forEach.call(box.querySelectorAll(".sc"),function(r){r.children[Math.floor(Math.random()*7)].click()})};v.appendChild(f)}return v}
+var BUB="";
+function game(){var v=e("div"),n=P.draws.length,w=week(),av=avail(),bub=BUB;BUB="";
+v.appendChild(e("div",(bub?"<div class='bub'>"+bub+"</div>":"")+"<div class='hs"+(bub?" shake":"")+"'>"+egg(n)+"</div><p class='m' style='text-align:center'>第 "+w+" 週 ／ 共 6 週　已抽 "+n+" / 18 張</p><div class='t'><i style='width:"+n/18*100+"%'></i></div>","c"));
+var c=e("div",null,"c");
+var lf=left(),raw=Math.floor((Date.now()-P.start)/(7*DAY))+1,ws=new Date(P.start+(w-1)*7*DAY),we=new Date(P.start+(w*7-1)*DAY),fm=function(x){return (x.getMonth()+1)+"/"+x.getDate()};
+if(n<18){v.appendChild(e("div","<div class='m'>🕒 現在的日期與時間</div><div id='clk' style='font-weight:700'>"+clk()+"</div><div class='m' id='wxl'>"+(WXL||"天氣讀取中…")+"</div><p style='margin:10px 0 0'>"+(raw>6?"遊戲期間已過，還有 <b>"+lf+"</b> 張待完成":"本週（"+fm(ws)+"–"+fm(we)+"）還可以再抽 <b>"+lf+"</b> 張")+"</p><p class='m' style='margin:4px 0 0'>每週最多 3 張、一天最多 1 張，哪三天抽由你決定。"+"</p>"+rm(w,lf,raw),"c"));clearInterval(TK);TK=setInterval(function(){var x=document.getElementById("clk");if(x)x.textContent=clk();else clearInterval(TK)},1000);var ic=e("button","🔔 下載每天提醒到行事曆","b");ic.style.cssText="background:transparent;color:var(--a);border:1.5px solid var(--a)";ic.onclick=ics;v.appendChild(ic)}
+if(n>=18){c.innerHTML="<h2>蛋蛋孵化的時刻到了！</h2><p class='m'>接下來請完成後測，看看會孵出什麼。</p>";var g=e("button","前往後測","b");g.onclick=render;c.appendChild(g)}
+else if(av>0){c.innerHTML="<h2>今天可以抽卡</h2><p class='m'>點選一張牌，看看今天的任務。</p>";
+var dk=e("div",null,"deck"),pk=0;
+var perm=[0,1,2,3,4,5].sort(function(){return Math.random()-.5});for(var j=0;j<6;j++)(function(j){var k=e("button","<i>★</i>","k");k.style.animationDelay=j*.08+"s";k.setAttribute("aria-label","第"+(j+1)+"張牌");
+k.onclick=function(){if(pk)return;pk=1;var card=perm[j];[].forEach.call(dk.children,function(x){if(x!==k)x.classList.add("dim")});k.classList.add("pick");
+setTimeout(function(){c.innerHTML="";c.appendChild(e("div","<div class='sp'>✨</div><div style='font-size:42px'>"+CI[card]+"</div><b>"+CARDS[card].t+"</b><p>"+CARDS[card].d+"</p>","card pop"));
+var ta=e("textarea");ta.placeholder="寫下你的心得（至少 10 個字）";c.appendChild(ta);var s=e("button","儲存心得","b");
+s.onclick=function(){if(ta.value.trim().length<10){alert("請至少寫 10 個字。");return}s.disabled=true;P.draws.push({n:n+1,week:w,card:card,note:ta.value.trim(),ts:Date.now(),wx:WXK});BUB=ENC[n];save().then(render)};c.appendChild(s)},900)};dk.appendChild(k)})(j);c.appendChild(dk)}
+else c.innerHTML=clockBack()?"<h2>偵測到手機時間異常</h2><p class='m'>手機時間早於上一次的抽卡紀錄，請把日期時間改回自動設定後再試。</p>":lf>0?"<h2>今天已經抽過囉</h2><p class='m'>一天最多抽一張，明天再來陪蛋蛋吧！</p>":"<h2>這週的卡牌抽完了</h2><p class='m'>"+(w<6?"下週再來陪蛋蛋吧！":"")+"</p>";
+v.appendChild(c);
+if(TEST){[["一天",1],["一週",7]].forEach(function(z){var t=e("button","［測試］快轉"+z[0],"b");t.onclick=function(){P.start-=z[1]*DAY;P.draws.forEach(function(d){d.ts-=z[1]*DAY});render()};v.appendChild(t)})}
+if(n){var h=e("div","<h2>我的心得紀錄</h2>","c");P.draws.slice().reverse().forEach(function(d){var p=e("div",null,"nt");p.appendChild(e("b",CI[d.card]+" 第 "+d.n+" 次・"+CARDS[d.card].t));var x=e("p");x.textContent=d.note;p.appendChild(x);h.appendChild(p)});v.appendChild(h)}
+return v}
+function analyze(){var v=e("div","<div class='c'><h2>孵化完成，正在分析你的成長…</h2><p class='m'>約需十幾秒。</p></div>");
+var a=score(P.pre),b=score(P.post),dl=b.map(function(x,i){return x-a[i]}),best=0;dl.forEach(function(x,i){if(x>dl[best])best=i});
+var fin=function(top,rep){P.result={top:top,pre:a,post:b,delta:dl,report:rep,ts:Date.now()};save().then(render)};
+var prompt="你是正向心理學研究助理。以下是一位玩家六週卡牌遊戲的資料。構面順序：自主性、環境掌控、個人成長、正向關係、生活目標、自我接受（每構面3題，分數範圍3–21，7點量表）。\n前測："+a+"\n後測："+b+"\n變化："+dl+"\n18次心得：\n"+P.draws.map(function(d){return d.n+". "+d.note}).join("\n")+
+"\n請綜合量化變化與心得內容，判斷哪一個構面變化最突出（索引0–5）。只輸出 JSON：{\"top\":數字,\"report\":\"給玩家的溫暖個人化報告，繁體中文，約400字，包含：最突出的構面與原因、引用心得中的線索、其他構面的觀察、下一步小建議。不要做醫療診斷。\"}";
+if(!sample){fin(best,localReport(best,dl,a,b));return v}
+sample.json(prompt,{modelTier:"default"}).then(function(r){fin(r.top>=0&&r.top<=5?r.top|0:best,String(r.report))}).catch(function(){fin(best,localReport(best,dl,a,b))});return v}
+function result(){var r=P.result,v=e("div"),c=e("div","<div class='bub' style='text-align:left;line-height:1.8'>"+END[r.top]+"</div><div class='hs'>"+chick(r.top)+"</div><h2 style='text-align:center'>你孵出了「"+CH[r.top]+"」</h2><p class='m' style='text-align:center'>最突出的構面：<b>"+D[r.top]+"</b></p>","c");v.appendChild(c);
+var fb=e("div","<h2>六週活動回顧與回饋</h2><p class='m'>一起回顧你這六週做過的活動，以及它們帶給你的好處：</p>","c");FB.forEach(function(f,i){var k=P.draws.filter(function(d){return d.card==i}).length,p=e("div",null,"nt");p.appendChild(e("b",CI[i]+" "+f[0]+"（你完成了 "+k+" 次）"));var x=e("p");x.textContent=f[1];p.appendChild(x);fb.appendChild(p)});v.appendChild(fb);
+var t=e("div","<h2>各構面前後變化</h2>","c");D.forEach(function(d,i){t.appendChild(e("div",d+"：前測 "+r.pre[i]+" → 後測 "+r.post[i]+"（"+(r.delta[i]>0?"+":"")+r.delta[i]+"）","q"))});v.appendChild(t);
+var rp=e("div","<h2>你的成長分析報告</h2>","c"),pr=e("pre");pr.textContent=r.report;rp.appendChild(pr);v.appendChild(rp);
+var dl=e("button","下載報告","b");dl.onclick=function(){var txt="六週孵蛋計畫｜"+CH[r.top]+"\n最突出構面："+D[r.top]+"\n\n"+r.report;if(!window.claude||!claude.use){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download="PWB成長報告.txt";document.body.appendChild(a);a.click();a.remove();return}claude.use("downloads").then(function(d){if(!d){alert("無法下載，請長按複製報告文字。");return}d.save({filename:"PWB成長報告.txt",data:txt})}).catch(function(){})};dl.textContent="下載完整成長報告（含心得與問卷）";dl.onclick=function(){dlf("PWB完整成長報告.txt",fullReport())};v.appendChild(dl);
+var d2=e("button","下載「AI 分析指令」檔","b"),d3=e("button","複製 AI 分析指令","b");d2.style.cssText=d3.style.cssText="background:transparent;color:var(--a);border:1.5px solid var(--a)";
+d2.onclick=function(){dlf("PWB_AI分析指令.txt",aiPrompt())};d3.onclick=function(){navigator.clipboard.writeText(aiPrompt()).then(function(){d3.textContent="已複製！貼到 AI 工具即可"}).catch(function(){alert("複製失敗，請改用下載檔案。")})};v.appendChild(d2);v.appendChild(d3);v.appendChild(e("p","把指令整份貼給 ChatGPT、Claude、Gemini 等生成式 AI，就能得到更完整的分析。指令檔不含你的 Email。","m"));return v}
+function render(){app.innerHTML="";app.appendChild(e("h1","六週孵蛋計畫"));var v;
+if(!P.pre)v=quiz("pre");else if(P.draws.length<18||BUB)v=game();else if(!P.post)v=quiz("post");else if(!P.result)v=analyze();else v=result();app.appendChild(v);window.scrollTo(0,0)}
+function init(){Promise.all([claude_unused("db"),claude_unused("user"),claude_unused("sample")]).then(function(r){
+var db=r[0];user=r[1];sample=r[2];if(!db||!user){app.innerHTML="<h1>六週孵蛋計畫</h1><div class='c'><h2>請先登入</h2><p>需要登入 Claude 帳號，才能保存你的作答與進度。請登入後重新開啟此頁面。</p></div>";return}
+user.isOwner().then(function(o){owner=o});user.id().then(function(id){ref=db.doc("players/"+id);return ref.get()}).then(function(s){
+P=s.exists?s.data():{start:0,pre:null,post:null,draws:[],result:null,created:Date.now()};P.draws=P.draws||[];render()}).catch(function(){app.innerHTML="<div class='c'>讀取失敗，請重新整理。</div>"})})}
+setTimeout(function(){if(!P&&!app.querySelector(".c"))app.innerHTML="<div class='c'>無法載入，請重新整理頁面。</div>"},10000);init2();
+</script></body></html>
